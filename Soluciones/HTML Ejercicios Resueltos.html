@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios de Estructura Alternativa - Pablo Tíscar Navarrete</title>
+    <style>
+        :root {
+            --bg-body: #0b1120;
+            --bg-surface: #111827;
+            --bg-card: #1e293b;
+            --bg-card-hover: #243247;
+            --bg-code: #090d16;
+            --border-subtle: rgba(148, 163, 184, 0.14);
+            --border-accent: rgba(56, 189, 248, 0.35);
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --accent-cyan: #38bdf8;
+            --accent-indigo: #818cf8;
+            --accent-emerald: #34d399;
+            --accent-amber: #fbbf24;
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+        }
+
+        [data-theme="light"] {
+            --bg-body: #f1f5f9;
+            --bg-surface: #ffffff;
+            --bg-card: #ffffff;
+            --bg-card-hover: #f8fafc;
+            --bg-code: #0f172a;
+            --border-subtle: #e2e8f0;
+            --border-accent: #0284c7;
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+            --accent-cyan: #0284c7;
+            --accent-indigo: #4f46e5;
+            --accent-emerald: #059669;
+            --accent-amber: #d97706;
+            --shadow-lg: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            line-height: 1.65;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Hero Header */
+        .hero {
+            position: relative;
+            background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.16), transparent 45%),
+                        radial-gradient(circle at bottom left, rgba(129, 140, 248, 0.16), transparent 45%),
+                        var(--bg-surface);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 3.5rem 1.5rem 2.75rem;
+            overflow: hidden;
+        }
+
+        .hero-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1.5rem;
+        }
+
+        .badge-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.35rem 0.85rem;
+            border-radius: 9999px;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid var(--border-accent);
+            color: var(--accent-cyan);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            line-height: 1.15;
+            background: linear-gradient(135deg, var(--text-primary) 30%, var(--accent-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.9rem;
+        }
+
+        .meta-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .meta-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.45rem 0.95rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+        }
+
+        .meta-pill strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .theme-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.1rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .theme-btn:hover {
+            border-color: var(--accent-cyan);
+            transform: translateY(-1px);
+        }
+
+        /* Layout Container */
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            position: sticky;
+            top: 1.5rem;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 1.25rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .sidebar-title {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            margin-bottom: 0.85rem;
+            padding-left: 0.35rem;
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.45rem;
+            margin-bottom: 1.15rem;
+        }
+
+        .nav-chip {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.45rem 0;
+            border-radius: 8px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 600;
+            transition: all 0.18s ease;
+        }
+
+        .nav-chip:hover {
+            background: rgba(56, 189, 248, 0.15);
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            transform: translateY(-1px);
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 0.55rem 0.8rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 0.85rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .search-box:focus {
+            border-color: var(--accent-cyan);
+        }
+
+        /* Cards */
+        .exercises-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            padding: 1.75rem;
+            box-shadow: var(--shadow-lg);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: var(--border-accent);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.85rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .card-title-group {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .num-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+
+        .card-header h2 {
+            font-size: 1.22rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .tag-pill {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            background: rgba(52, 211, 153, 0.12);
+            color: var(--accent-emerald);
+            border: 1px solid rgba(52, 211, 153, 0.28);
+            white-space: nowrap;
+        }
+
+        .enunciado-box {
+            background: rgba(56, 189, 248, 0.06);
+            border-left: 3px solid var(--accent-cyan);
+            padding: 0.9rem 1.1rem;
+            border-radius: 0 10px 10px 0;
+            margin-bottom: 1.05rem;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+
+        .enunciado-label {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--accent-cyan);
+            margin-bottom: 0.25rem;
+        }
+
+        .explicacion-box {
+            color: var(--text-secondary);
+            font-size: 0.94rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .explicacion-box strong {
+            color: var(--text-primary);
+        }
+
+        .explicacion-box code {
+            font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+            font-size: 0.84em;
+            background: rgba(148, 163, 184, 0.15);
+            padding: 0.15rem 0.4rem;
+            border-radius: 5px;
+            color: var(--accent-cyan);
+        }
+
+        /* Code Window */
+        .code-window {
+            background: var(--bg-code);
+            border-radius: 12px;
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            overflow: hidden;
+        }
+
+        .code-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.55rem 0.95rem;
+            background: rgba(30, 41, 59, 0.75);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+        }
+
+        .window-dots {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        .dot-red { background: #ef4444; }
+        .dot-yellow { background: #f59e0b; }
+        .dot-green { background: #10b981; }
+
+        .file-label {
+            margin-left: 0.5rem;
+            font-family: "JetBrains Mono", Consolas, monospace;
+            font-size: 0.78rem;
+            color: #94a3b8;
+        }
+
+        .copy-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.3rem 0.7rem;
+            border-radius: 6px;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            background: rgba(15, 23, 42, 0.8);
+            color: #e2e8f0;
+            font-size: 0.76rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .copy-btn:hover {
+            background: #38bdf8;
+            color: #0f172a;
+            border-color: #38bdf8;
+        }
+
+        .copy-btn.copied {
+            background: #10b981;
+            color: #064e3b;
+            border-color: #10b981;
+        }
+
+        pre {
+            padding: 1.1rem 1.2rem;
+            overflow-x: auto;
+            font-family: "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
+            font-size: 0.87rem;
+            line-height: 1.55;
+            color: #e2e8f0;
+        }
+
+        /* Syntax Highlighting Classes */
+        .kw { color: #c084fc; font-weight: 600; }
+        .fn { color: #38bdf8; }
+        .st { color: #34d399; }
+        .cm { color: #64748b; font-style: italic; }
+        .nb { color: #fbbf24; }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            border-top: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        @media (max-width: 860px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                position: static;
+            }
+            .nav-grid {
+                grid-template-columns: repeat(10, 1fr);
+            }
+        }
+
+        @media (max-width: 520px) {
+            .nav-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+            .card {
+                padding: 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero">
+    <div class="hero-inner">
+        <div>
+            <div class="badge-top">Python 3 &bull; Estructuras de Control</div>
+            <h1>Ejercicios de Estructura Alternativa</h1>
+            <div class="meta-pills">
+                <div class="meta-pill"><span>Alumno:</span> <strong>Pablo Tíscar Navarrete</strong></div>
+                <div class="meta-pill"><span>Asignatura:</span> <strong>Programación - 2º BACH</strong></div>
+                <div class="meta-pill"><span>Entrega:</span> <strong>20 Ejercicios Validados</strong></div>
+            </div>
+        </div>
+        <button class="theme-btn" id="themeToggle" type="button" title="Cambiar entre modo oscuro y claro">
+            <span id="themeIcon">☀️</span> <span id="themeText">Modo Claro</span>
+        </button>
+    </div>
+</header>
+
+<main class="container">
+    <aside class="sidebar">
+        <div class="sidebar-title">Navegación rápida</div>
+        <div class="nav-grid" id="navGrid"></div>
+        <input type="text" id="searchInput" class="search-box" placeholder="Filtrar ejercicio o palabra...">
+    </aside>
+
+    <section class="exercises-list" id="exercisesList">
+
+        <article class="card" id="ej-1">
+            <div class="card-header">
+                <div class="card-title-group">
+                    <span class="num-badge">01</span>
+                    <h2>Ejercicio 1</h2>
+                </div>
+                <span class="tag-pill">if / else &bull; Validado</span>
+            </div>
+            <div class="enunciado-box">
+                <span class="enunciado-label">Enunciado</span>
+                Algoritmo que pida dos números e indique si el primero es mayor que el segundo o no.
+            </div>
+            <p class="explicacion-box"><strong>Explicación:</strong> Se envuelve la lectura en un bloque <code>try / except ValueError</code> (apartado 13) para evitar que el programa falle si no se introducen números, y se usa <code>if / else</code> con <code>&gt;</code>.</p>
+            <div class="code-window">
+                <div class="code-topbar">
+                    <div class="window-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="file-label">ejercicio1.py</span></div>
+                    <button class="copy-btn" type="button">Copiar código</button>
+                </div>
+                <pre><code># Alumno: Pablo Tíscar Navarrete
+# Ejercicio 1: Algoritmo que pida dos números e indique si el primero es mayor que el segundo o no.
+
+try:
+    num1 = float(input("Introduce el primer número: "))
+    num2 = float(input("Introduce el segundo número: "))
+
+    if num1 > num2:
+        print("El primer número es mayor que el segundo.")
+    else:
+        print("El primer número NO es mayor que el segundo.")
+except ValueError:
+    print("Error: debes introducir valores numéricos.")</code></pre>
+            </div>
+        </article>
+
+        <article class="card" id="ej-2">
+            <div class="card-header">
+                <div class="card-title-group">
+                    <span class="num-badge">02</span>
+                    <h2>Ejercicio 2</h2>
+                </div>
+                <span class="tag-pill">if / elif / else &bull; Validado</span>
+            </div>
+            <div class="enunciado-box">
+                <span class="enunciado-label">Enunciado</span>
+                Algoritmo que pida un número y diga si es positivo, negativo o 0.
+            </div>
+            <p class="explicacion-box"><strong>Explicación:</strong> Se valida la conversión a <code>float</code> con <code>try / except ValueError</code> y se evalúan los tres casos excluyentes con <code>if / elif / else</code>.</p>
+            <div class="code-window">
+                <div class="code-topbar">
+                    <div class="window-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="file-label">ejercicio2.py</span></div>
+                    <button class="copy-btn" type="button">Copiar código</button>
+                </div>
+                <pre><code># Alumno: Pablo Tíscar Navarrete
+# Ejercicio 2: Algoritmo que pida un número y diga si es positivo, negativo o 0.
+
+try:
+    numero = float(input("Introduce un número: "))
+
+    if numero > 0:
+        print("El número es positivo.")
+    elif numero < 0:
+        print("El número es negativo.")
+    else:
+        print("El número es 0.")
+except ValueError:
+    print("Error: debes introducir un número válido.")</code></pre>
+            </div>
+        </article>
+
+        <article class="card" id="ej-3">
+            <div class="card-header">
+                <div class="card-title-group">
+                    <span class="num-badge">03</span>
+                    <h2>Ejercicio 3</h2>
+                </div>
+                <span class="tag-pill">Módulo % &bull; Validado</span>
+            </div>
+            <div class="enunciado-box">
+                <span class="enunciado-label">Enunciado</span>
+                Escribe un programa que lea un número e indique si es par o impar.
+            </div>
+            <p class="explicacion-box"><strong>Explicación:</strong> Se valida que la entrada sea un número entero mediante <code>try / except ValueError</code> y se aplica <code>numero % 2 == 0</code> dentro de un <code>if / else</code>.</p>
+            <div class="code-window">
+                <div class="code-topbar">
+                    <div class="window-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="file-label">ejercicio3.py</span></div>
+                    <button class="copy-btn" type="button">Copiar código</button>
+                </div>
+                <pre><code># Alumno: Pablo Tíscar Navarrete
+# Ejercicio 3: Escribe un programa que lea un número e indique si es par o impar.
+
+try:
+    numero = int(input("Introduce un número entero: "))
+
+    if numero % 2 == 0:
+        print("El número es par.")
+    else:
+        print("El número es impar.")
+except ValueError:
+    print("Error: debes introducir un número entero.")</code></pre>
+            </div>
+        </article>
+
+        <article class="card" id="ej-4">
+            <div class="card-header">
+                <div class="card-title-group">
+                    <span class="num-badge">04</span>
+                    <h2>Ejercicio 4</h2>
+                </div>
+                <span class="tag-pill">División segura &bull; Validado</span>
+            </div>
+            <div class="enunciado-box">
+                <span class="enunciado-label">Enunciado</span>
+                Crea un programa que pida al usuario dos números y muestre su división si el segundo no es cero, o un mensaje de aviso en caso contrario.
+            </div>
+            <p class="explicacion-box"><strong>Explicación:</strong> Se comprueba primero la validez numérica con <code>try / except ValueError</code> y después se valida el caso de error <code>divisor == 0</code> antes de dividir.</p>
+            <div class="code-window">
+                <div class="code-topbar">
+                    <div class="window-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="file-label">ejercicio4.py</span></div>
+                    <button class="copy-btn" type="button">Copiar código</button>
+                </div>
+                <pre><code># Alumno: Pablo Tíscar Navarrete
+# Ejercicio 4: Crea un programa que pida al usuario dos números y muestre su división si el segundo no es cero, o un mensaje de aviso en caso contrario.
+
+try:
+    dividendo = float(input("Introduce el primer número (dividendo): "))
+    divisor = float(input("Introduce el segundo número (divisor): "))
+
+    if divisor == 0:
+        print("Aviso: No se puede dividir entre 0.")
+    else:
+        print("El resultado de la división es:", dividendo / divisor)
+except ValueError:
+    print("Error: debes introducir valores numéricos.")</code></pre>
+            </div>
+        </article>
+
+        <article class="card" id="ej-5">
+            <div class="card-header">
+                <div class="card-title-group">
+                    <span class="num-badge">05</span>
+                    <h2>Ejercicio 5</h2>
+                </div>
+                <span class="tag-pill">Operador and &bull; Validado</span>
+            </div>
+            <div class="enunciado-box">
+                <span class="enunciado-label">Enunciado</span>
+                Escribe un programa que pida un nombre de usuario y una contraseña y si se ha introducido "pepe" y "asdasd" se indica "Has entrado al sistema", sino se da un error.
+            </div>
+            <p class="explicacion-box"><strong>Explicación:</strong> Se valida primero que ninguno de los campos esté vacío (usando <code>.strip()</code>) y luego se comprueba la coincidencia exacta con <code>and</code>.</p>
+            <div class="code-window">
+                <div class="code-topbar">
+                    <div class="window-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="file-label">ejercicio5.py</span></div>
+                    <button class="copy-btn" type="button">Copiar código</button>
+                </div>
+                <pre><code># Alumno: Pablo Tíscar Navarrete
+# Ejercicio 5: Escribe un programa que pida un nombre de usuario y una contraseña y si se ha introducido "pepe" y "asdasd" se indica "Has entrado al sistema", sino se da un error.
+
+usuario = input("Introduce el nombre de usuario: ")
+contrasena = input("Introduce la contraseña: ")
+
+if usuario.strip() == "" or contrasena.strip() == "":
+    print("Error: el usuario y la contraseña no pueden estar vacíos.")
+elif usuario == "pepe" and contrasena == "asdasd":
+    print("Has entrado al sistema")
+else:
+    print("Error: usuario o contraseña incorrectos.")</code></pre>
+            </div>
+        </article>
+
+        <article class="card" id="ej-6">
+            <div class="card-header">
+                <div class="card-title-group">
+                    <span class="num-badge">06</span>
+                    <h2>Ejercicio 6</h2>
+                </div>
+                <span class="tag-pill">Cadenas &bull; Validado</span>
+            </div>
+            <div class="enunciado-box">
+                <span class="enunciado-label">Enunciado</span>
+                Programa que lea una cadena por teclado y compruebe si es una letra mayúscula.
+            </div>
+            <p class="explicacion-box"><strong>Explicación:</strong> Se valida primero que la entrada no esté vacía y luego se comprueba que tenga longitud 1 (<code>len(cadena) == 1</code>) y sea mayúscula (<code>cadena.isupper()</code>).</p>
+            <div class="code-window">
+                <div class="code-topbar">
+                    <div class="window-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="file-label">ejercicio6.py</span></div>
+                    <button class="copy-btn" type="button">Copiar código</button>
+                </div>
+                <pre><code># Alumno: Pablo Tíscar Navarrete
+# Ejercicio 6: Programa que lea una cadena por teclado y compruebe si es una letra mayúscula.
+
+cadena = input("Introduce una cadena: ")
+
+if len(cadena) == 0:
+    print("Error: no has introducido ningún carácter.")
+elif len(cadena) == 1 and cadena.isupper():
+    print("La cadena es una letra mayúscula.")
+else:
+    print("La cadena NO es una letra mayúscula.")</code></pre>
+            </div>
+        </article>
+
+        <article class="card" id="ej-7">
+            <div class="card-header">
+                <div class="card-title-group">
+                    <span class="num-badge">07</span>
+                    <h2>Ejercicio 7</h2>
+                </div>
+                <span class="tag-pill">Potencias &bull; Validado</span>
+            </div>
+            <div class="enunciado-box">
+                <span class="enunciado-label">Enunciado</span>
+                Realiza un algoritmo que calcule la potencia, para ello pide por teclado la base y el exponente. Pueden ocurrir tres cosas: El exponente sea positivo, sólo tienes que imprimir la potencia. El exponente sea 0, el resultado es 1. El exponente sea negativo, el resultado es 1/potencia con el exponente positivo.
+            </div>
+            <p class="explicacion-box"><strong>Explicación:</strong> Se valida con <code>try / except ValueError</code> que base y exponente sean números válidos, se comprueba el caso imposible de <code>0</code> elevado a exponente negativo y se calculan los tres casos.</p>
+            <div class="code-window">
+                <div class="code-topbar">
+                    <div class="window-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="file-label">ejercicio7.py</span></div>
+                    <button class="copy-btn" type="button">Copiar código</button>
+                </div>
+                <pre><code># Alumno: Pablo Tíscar Navarrete
+# Ejercicio 7: Realiza un algoritmo que calcule la potencia, para ello pide por teclado la base y el exponente.
+
+try:
+    base = float(input("Introduce la base: "))
+    exponente = int(input("Introduce el exponente (entero): "))
+
+    if base == 0 and exponente < 0:
+        print("Error: no se puede elevar 0 a un exponente negativo.")
+    elif exponente > 0:
+        print("Resultado:", base ** exponente)
+    elif exponente == 0:
+        print("Resultado: 1")
+    else:
+        print("Resultado:", 1 / (base ** abs(exponente)))
+except ValueError:
+    print("Error: debes introducir una base numérica y un exponente entero.")</code></pre>
+            </div>
+        </article>
+
+        <article class="card" id="ej-8">
+            <div class="card-header">
+                <div class="card-title-group">
+                    <span class="num-badge">08</span>
+                    <h2>Ejercicio 8</h2>
+                </div>
+                <span class="tag-pill">Condiciones múltiples &bull; Validado</span>
+            </div>
+            <div class="enunciado-box">
+                <span class="enunciado-label">Enunciado</span>
+                Algoritmo que pida dos números 'nota' y 'edad' y un carácter 'sexo' y muestre el mensaje 'ACEPTADA' si la nota es mayor o igual a cinco, la edad es mayor o igual a dieciocho y el sexo es 'F'. En caso de que se cumpla lo mismo, pero el sexo sea 'M', debe imprimir 'POSIBLE'. Si no se cumplen dichas condiciones se debe mostrar 'NO ACEPTADA'.
+            </div>
+            <p class="explicacion-box"><strong>Explicación:</strong> Se valida con <code>try / except ValueError</code> que nota y edad sean números, y se comprueban antes los rangos imposibles (nota fuera de 0..10, edad negativa o sexo distinto de F/M) antes de evaluar la admisión.</p>
+            <div class="code-window">
+                <div class="code-topbar">
+                    <div class="window-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="file-label">ejercicio8.py</span></div>
+                    <button class="copy-btn" type="button">Copiar código</button>
+                </div>
+                <pre><code># Alumno: Pablo Tíscar Navarrete
+# Ejercicio 8: Algoritmo que pida dos números 'nota' y 'edad' y un carácter 'sexo'...
+
+try:
+    nota = float(input("Introduce la nota (0-10): "))
+    edad = int(input("Introduce la edad: "))
+    sexo = input("Introduce el sexo (F/M): ").strip().upper()
+
+    if nota < 0 or nota > 10:
+        print("Error: la nota debe estar entre 0 y 10.")
+    elif edad < 0:
+        print("Error: la edad no puede ser negativa.")
+    elif sexo not in ("F", "M"):
+        print("Error: el sexo debe ser 'F' o 'M'.")
+    elif nota >= 5 and edad >= 18 and sexo == "F":
+        print("ACEPTADA")
+    elif nota >= 5 and edad >= 18 and sexo == "M":
+        print("POSIBLE")
+    else:
+        print("NO ACEPTADA")
+except ValueError:
+    print("Error: la nota y la edad deben ser valores numéricos.")</code></pre>
+            </div>
+        </article>
+
+        <article class="card" id="ej-9">
+            <div class="card-header">
+                <div class="card-title-group">
+                    <span class="num-badge">09</span>
+                    <h2>Ejercicio 9</h2>
+                </div>
+                <span class="tag-pill">Intercambio &bull; Validado</span>
+            </div>
+            <div class="enunciado-box">
+                <span class="enunciado-label">Enunciado</span>
+                Algoritmo que pida tres números y los muestre ordenados (de mayor a menor).
+            </div>
+            <p class="explicacion-box"><strong>Explicación:</strong> Se valida con <code>try / except ValueError</code> que los tres datos sean numéricos y se ordenan con el intercambio de variables <code>a, b = b, a</code>.</p>
+            <div class="code-window">
+                <div class="code-topbar">
+                    <div class="window-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="file-label">ejercicio9.py</span></div>
+                    <button class="copy-btn" type="button">Copiar código</button>
+                </div>
+                <pre><code># Alumno: Pablo Tíscar Navarrete
+# Ejercicio 9: Algoritmo que pida tres números y los muestre ordenados (de mayor a menor).
+
+try:
+    a = float(input("Introduce el primer número: "))
+    b = float(input("Introduce el segundo número: "))
+    c = float(input("Introduce el tercer número: "))
+
+    if a < b:
+        a, b = b, a
+    if a < c:
+        a, c = c, a
+    if b < c:
+        b, c = c, b
+
+    print("Ordenados de mayor a menor:", a, b, c)
+except ValueError:
+    print("Error: debes introducir tres números válidos.")</code></pre>
+            </div>
+        </article>
+
+        <article class="card" id="ej-10">
+            <div class="card-header">
+                <div class="card-title-group">
+                    <span class="num-badge">10</span>
+                    <h2>Ejercicio 10</h2>
+                </div>
+                <span class="tag-pill">math.isclose &bull; Validado</span>
+            </div>
+            <div class="enunciado-box">
+                <span class="enunciado-label">Enunciado</span>
+                Algoritmo que pida los puntos centrales x1,y1,x2,y2 y los radios r1,r2 de dos circunferencias y las clasifique en uno de estos estados: exteriores, tangentes exteriores, secantes, tangentes interiores, interiores, concéntricas.
+            </div>
+            <p class="explicacion-box"><strong>Explicación:</strong> Se valida con <code>try / except ValueError</code> la entrada numérica, se comprueba primero que los radios sean positivos (<code>r1 &lt;= 0 or r2 &lt;= 0</code>) y se clasifican usando <code>math.sqrt()</code> y <code>math.isclose()</code>.</p>
+            <div class="code-window">
+                <div class="code-topbar">
+                    <div class="window-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="file-label">ejercicio10.py</span></div>
+                    <button class="copy-btn" type="button">Copiar código</button>
+                </div>
+                <pre><code># Alumno: Pablo Tíscar Navarrete
+# Ejercicio 10: Clasificación de dos circunferencias según sus centros y radios.
+
+import math
+
+try:
+    x1 = float(input("Introduce x1: "))
+    y1 = float(input("Introduce y1: "))
+    r1 = float(input("Introduce r1: "))
+    x2 = float(input("Introduce x2: "))
+    y2 = float(input("Introduce y2: "))
+    r2 = float(input("Introduce r2: "))
+
+    if r1 <= 0 or r2 <= 0:
+        print("Error: los radios deben ser mayores que 0.")
+    else:
+        distancia = math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)
+
+        if math.isclose(distancia, 0):
+            print("Concéntricas")
+        elif distancia > r1 + r2:
+            print("Exteriores")
+        elif math.isclose(distancia, r1 + r2):
+            print("Tangentes exteriores")
+        elif distancia > abs(r1 - r2):
+            print("Secantes")
+        elif math.isclose(distancia, abs(r1 - r2)):
+            print("Tangentes interiores")
+        else:
+            print("Interiores")
+except ValueError:
+    print("Error: todas las coordenadas y radios deben ser números.")</code></pre>
+            </div>
+        </article>
+
+        <article class="card" id="ej-11">
+            <div class="card-header">
+                <div class="card-title-group">
+                    <span class="num-badge">11</span>
+                    <h2>Ejercicio 11</h2>
+                </div>
+                <span class="tag-pill">Geometría &bull; Validado</span>
+            </div>
+            <div class="enunciado-box">
+                <span class="enunciado-label">Enunciado</span>
+                Programa que lea 3 datos de entrada A, B y C. Estos corresponden a las dimensiones de los lados de un triángulo. El programa debe determinar que tipo de triángulo es, teniendo en cuenta lo siguiente: Si se cumple Pitágoras entonces es triángulo rectángulo. Si sólo dos lados del triángulo son iguales entonces es isósceles. Si los 3 lados son iguales entonces es equilátero. Si no se cumple ninguna de las condiciones anteriores, es escaleno.
+            </div>
+            <p class="explicacion-box"><strong>Explicación:</strong> Se valida la entrada con <code>try / except ValueError</code>, se comprueba primero que los lados sean positivos y cumplan la desigualdad triangular (no formen un triángulo imposible) y se clasifica usando <code>math.isclose()</code>.</p>
+            <div class="code-window">
+                <div class="code-topbar">
+                    <div class="window-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="file-label">ejercicio11.py</span></div>
+                    <button class="copy-btn" type="button">Copiar código</button>
+                </div>
+                <pre><code># Alumno: Pablo Tíscar Navarrete
+# Ejercicio 11: Clasificación de un triángulo según sus lados A, B y C.
+
+import math
+
+try:
+    a = float(input("Introduce el lado A: "))
+    b = float(input("Introduce el lado B: "))
+    c = float(input("Introduce el lado C: "))
+
+    if a <= 0 or b <= 0 or c <= 0:
+        print("Error: los lados deben ser mayores que 0.")
+    elif a >= b + c or b >= a + c or c >= a + b:
+        print("Error: los lados introducidos no forman un triángulo válido.")
+    elif (math.isclose(a ** 2 + b ** 2, c ** 2) or
+          math.isclose(a ** 2 + c ** 2, b ** 2) or
+          math.isclose(b ** 2 + c ** 2, a ** 2)):
+        print("Triángulo rectángulo")
+    elif math.isclose(a, b) and math.isclose(b, c):
+        print("Triángulo equilátero")
+    elif math.isclose(a, b) or math.isclose(a, c) or math.isclose(b, c):
+        print("Triángulo isósceles")
+    else:
+        print("Triángulo escaleno")
+except ValueError:
+    print("Error: debes introducir valores numéricos para los lados.")</code></pre>
+            </div>
+        </article>
+
+        <article class="card" id="ej-12">
+            <div class="card-header">
+                <div class="card-title-group">
+                    <span class="num-badge">12</span>
+                    <h2>Ejercicio 12</h2>
+                </div>
+                <span class="tag-pill">Año bisiesto &bull; Validado</span>
+            </div>
+            <div class="enunciado-box">
+                <span class="enunciado-label">Enunciado</span>
+                Escribir un programa que lea un año e indicar si es bisiesto. Nota: un año es bisiesto si es un número divisible por 4, pero no si es divisible por 100, excepto que también sea divisible por 400.
+            </div>
+            <p class="explicacion-box"><strong>Explicación:</strong> Se valida con <code>try / except ValueError</code> que sea entero y que el año sea positivo (<code>anio &lt;= 0</code>) antes de evaluar si es bisiesto.</p>
+            <div class="code-window">
+                <div class="code-topbar">
+                    <div class="window-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="file-label">ejercicio12.py</span></div>
+                    <button class="copy-btn" type="button">Copiar código</button>
+                </div>
+                <pre><code># Alumno: Pablo Tíscar Navarrete
+# Ejercicio 12: Escribir un programa que lea un año e indicar si es bisiesto.
+
+try:
+    anio = int(input("Introduce un año: "))
+
+    if anio <= 0:
+        print("Error: el año debe ser un número entero positivo.")
+    else:
+        bisiesto = (anio % 4 == 0 and anio % 100 != 0) or (anio % 400 == 0)
+        if bisiesto:
+            print("El año es bisiesto.")
+        else:
+            print("El año NO es bisiesto.")
+except ValueError:
+    print("Error: debes introducir un número entero.")</code></pre>
+            </div>
+        </article>
+
+        <article class="card" id="ej-13">
+            <div class="card-header">
+                <div class="card-title-group">
+                    <span class="num-badge">13</span>
+                    <h2>Ejercicio 13</h2>
+                </div>
+                <span class="tag-pill">Calendario &bull; Validado</span>
+            </div>
+            <div class="enunciado-box">
+                <span class="enunciado-label">Enunciado</span>
+                Escribe un programa que pida una fecha (día, mes y año) y diga si es correcta.
+            </div>
+            <p class="explicacion-box"><strong>Explicación:</strong> Se valida con <code>try / except ValueError</code> que día, mes y año sean enteros y se comprueban los rangos válidos antes de determinar los días del mes.</p>
+            <div class="code-window">
+                <div class="code-topbar">
+                    <div class="window-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="file-label">ejercicio13.py</span></div>
+                    <button class="copy-btn" type="button">Copiar código</button>
+                </div>
+                <pre><code># Alumno: Pablo Tíscar Navarrete
+# Ejercicio 13: Escribe un programa que pida una fecha (día, mes y año) y diga si es correcta.
+
+try:
+    dia = int(input("Introduce el día: "))
+    mes = int(input("Introduce el mes: "))
+    anio = int(input("Introduce el año: "))
+
+    if anio <= 0 or mes < 1 or mes > 12:
+        print("La fecha es incorrecta (mes o año fuera de rango).")
+    else:
+        bisiesto = (anio % 4 == 0 and anio % 100 != 0) or (anio % 400 == 0)
+        if mes in (4, 6, 9, 11):
+            dias_mes = 30
+        elif mes == 2:
+            dias_mes = 29 if bisiesto else 28
+        else:
+            dias_mes = 31
+
+        if 1 <= dia <= dias_mes:
+            print("La fecha es correcta.")
+        else:
+            print("La fecha es incorrecta (día fuera de rango).")
+except ValueError:
+    print("Error: día, mes y año deben ser números enteros.")</code></pre>
+            </div>
+        </article>
+
+        <article class="card" id="ej-14">
+            <div class="card-header">
+                <div class="card-title-group">
+                    <span class="num-badge">14</span>
+                    <h2>Ejercicio 14</h2>
+                </div>
+                <span class="tag-pill">if anidado &bull; Validado</span>
+            </div>
+            <div class="enunciado-box">
+                <span class="enunciado-label">Enunciado</span>
+                La asociación de vinicultores tiene como política fijar un precio inicial al kilo de uva, la cual se clasifica en tipos A y B, y además en tamaños 1 y 2. Cuando se realiza la venta del producto, ésta es de un solo tipo y tamaño, se requiere determinar cuánto recibirá un productor por la uva que entrega en un embarque, considerando lo siguiente: si es de tipo A, se le cargan 20 céntimos al precio inicial cuando es de tamaño 1; y 30 céntimos si es de tamaño 2. Si es de tipo B, se rebajan 30 céntimos cuando es de tamaño 1, y 50 céntimos cuando es de tamaño 2. Realice un algoritmo para determinar la ganancia obtenida.
+            </div>
+            <p class="explicacion-box"><strong>Explicación:</strong> Se valida la entrada numérica con <code>try / except ValueError</code> y se comprueban todos los casos de error (precio negativo, kilos &lt;= 0, tipo distinto de A/B o tamaño distinto de 1/2) antes de calcular la ganancia.</p>
+            <div class="code-window">
+                <div class="code-topbar">
+                    <div class="window-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="file-label">ejercicio14.py</span></div>
+                    <button class="copy-btn" type="button">Copiar código</button>
+                </div>
+                <pre><code># Alumno: Pablo Tíscar Navarrete
+# Ejercicio 14: Cálculo de la ganancia de un productor de uva según tipo y tamaño.
+
+try:
+    precio_inicial = float(input("Introduce el precio inicial por kilo (€): "))
+    kilos = float(input("Introduce los kilos de uva entregados: "))
+    tipo = input("Introduce el tipo de uva (A/B): ").strip().upper()
+    tamano = int(input("Introduce el tamaño de la uva (1/2): "))
+
+    if precio_inicial <= 0 or kilos <= 0:
+        print("Error: el precio inicial y los kilos deben ser mayores que 0.")
+    elif tipo not in ("A", "B"):
+        print("Error: el tipo de uva debe ser A o B.")
+    elif tamano not in (1, 2):
+        print("Error: el tamaño de la uva debe ser 1 o 2.")
+    else:
+        if tipo == "A":
+            if tamano == 1:
+                ajuste = 0.20
+            else:
+                ajuste = 0.30
+        else:
+            if tamano == 1:
+                ajuste = -0.30
+            else:
+                ajuste = -0.50
+
+        precio_final = precio_inicial + ajuste
+        ganancia = precio_final * kilos
+        print("Precio final por kilo:", round(precio_final, 2), "€")
+        print("Ganancia total obtenida:", round(ganancia, 2), "€")
+except ValueError:
+    print("Error: precio, kilos y tamaño deben ser valores numéricos.")</code></pre>
+            </div>
+        </article>
+
+        <article class="card" id="ej-15">
+            <div class="card-header">
+                <div class="card-title-group">
+                    <span class="num-badge">15</span>
+                    <h2>Ejercicio 15</h2>
+                </div>
+                <span class="tag-pill">Tramos &bull; Validado</span>
+            </div>
+            <div class="enunciado-box">
+                <span class="enunciado-label">Enunciado</span>
+                El director de una escuela está organizando un viaje de estudios, y requiere determinar cuánto debe cobrar a cada alumno y cuánto debe pagar a la compañía de viajes por el servicio. La forma de cobrar es la siguiente: si son 100 alumnos o más, el costo por cada alumno es de 65 euros; de 50 a 99 alumnos, el costo es de 70 euros, de 30 a 49, de 95 euros, y si son menos de 30, el costo de la renta del autobús es de 4000 euros, sin importar el número de alumnos. Realice un algoritmo que permita determinar el pago a la compañía de autobuses y lo que debe pagar cada alumno por el viaje.
+            </div>
+            <p class="explicacion-box"><strong>Explicación:</strong> Se valida con <code>try / except ValueError</code> que los alumnos sean un entero, se filtra <code>alumnos &lt;= 0</code> como error y se calculan los tramos.</p>
+            <div class="code-window">
+                <div class="code-topbar">
+                    <div class="window-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="file-label">ejercicio15.py</span></div>
+                    <button class="copy-btn" type="button">Copiar código</button>
+                </div>
+                <pre><code># Alumno: Pablo Tíscar Navarrete
+# Ejercicio 15: Cálculo del coste del viaje de estudios por tramos de alumnos.
+
+try:
+    alumnos = int(input("Introduce el número de alumnos: "))
+
+    if alumnos <= 0:
+        print("Error: el número de alumnos debe ser mayor que 0.")
+    elif alumnos >= 100:
+        pago_alumno = 65.0
+        pago_compania = alumnos * pago_alumno
+        print("Cada alumno debe pagar:", pago_alumno, "€")
+        print("Pago total a la compañía:", pago_compania, "€")
+    elif alumnos >= 50:
+        pago_alumno = 70.0
+        pago_compania = alumnos * pago_alumno
+        print("Cada alumno debe pagar:", pago_alumno, "€")
+        print("Pago total a la compañía:", pago_compania, "€")
+    elif alumnos >= 30:
+        pago_alumno = 95.0
+        pago_compania = alumnos * pago_alumno
+        print("Cada alumno debe pagar:", pago_alumno, "€")
+        print("Pago total a la compañía:", pago_compania, "€")
+    else:
+        pago_compania = 4000.0
+        pago_alumno = pago_compania / alumnos
+        print("Cada alumno debe pagar:", round(pago_alumno, 2), "€")
+        print("Pago total a la compañía:", pago_compania, "€")
+except ValueError:
+    print("Error: debes introducir un número entero de alumnos.")</code></pre>
+            </div>
+        </article>
+
+        <article class="card" id="ej-16">
+            <div class="card-header">
+                <div class="card-title-group">
+                    <span class="num-badge">16</span>
+                    <h2>Ejercicio 16</h2>
+                </div>
+                <span class="tag-pill">Tarifa acumulativa &bull; Validado</span>
+            </div>
+            <div class="enunciado-box">
+                <span class="enunciado-label">Enunciado</span>
+                La política de cobro de una compañía telefónica es: cuando se realiza una llamada, el cobro es por el tiempo que ésta dura, de tal forma que los primeros cinco minutos cuestan 1 euro, los siguientes tres, 80 céntimos, los siguientes dos minutos, 70 céntimos, y a partir del décimo minuto, 50 céntimos. Además, se carga un impuesto de 3% cuando es domingo, y si es otro día, en turno de mañana, 15%, y en turno de tarde, 10%. Realice un algoritmo para determinar cuánto debe pagar por cada concepto una persona que realiza una llamada.
+            </div>
+            <p class="explicacion-box"><strong>Explicación:</strong> Se valida con <code>try / except ValueError</code> que los minutos sean un entero positivo y que las opciones de día y turno sean válidas (<code>S/N</code> y <code>M/T</code>) antes de calcular la tarifa acumulativa.</p>
+            <div class="code-window">
+                <div class="code-topbar">
+                    <div class="window-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="file-label">ejercicio16.py</span></div>
+                    <button class="copy-btn" type="button">Copiar código</button>
+                </div>
+                <pre><code># Alumno: Pablo Tíscar Navarrete
+# Ejercicio 16: Cálculo del coste de una llamada telefónica con tarifa acumulativa e impuestos.
+
+try:
+    minutos = int(input("Duración de la llamada en minutos: "))
+    es_domingo = input("¿Es domingo? (S/N): ").strip().upper()
+
+    if minutos <= 0:
+        print("Error: la duración debe ser mayor que 0 minutos.")
+    elif es_domingo not in ("S", "N"):
+        print("Error: debes responder 'S' o 'N'.")
+    else:
+        if minutos <= 5:
+            coste_base = minutos * 1.00
+        elif minutos <= 8:
+            coste_base = 5 * 1.00 + (minutos - 5) * 0.80
+        elif minutos <= 10:
+            coste_base = 5 * 1.00 + 3 * 0.80 + (minutos - 8) * 0.70
+        else:
+            coste_base = 5 * 1.00 + 3 * 0.80 + 2 * 0.70 + (minutos - 10) * 0.50
+
+        if es_domingo == "S":
+            impuesto = coste_base * 0.03
+            total = coste_base + impuesto
+            print("Coste base de la llamada:", round(coste_base, 2), "€")
+            print("Impuesto aplicado (3%):", round(impuesto, 2), "€")
+            print("Total a pagar:", round(total, 2), "€")
+        else:
+            turno = input("Introduce el turno (M para mañana / T para tarde): ").strip().upper()
+            if turno not in ("M", "T"):
+                print("Error: el turno debe ser 'M' o 'T'.")
+            else:
+                impuesto = coste_base * 0.15 if turno == "M" else coste_base * 0.10
+                total = coste_base + impuesto
+                print("Coste base de la llamada:", round(coste_base, 2), "€")
+                print("Impuesto aplicado:", round(impuesto, 2), "€")
+                print("Total a pagar:", round(total, 2), "€")
+except ValueError:
+    print("Error: los minutos deben ser un número entero.")</code></pre>
+            </div>
+        </article>
+
+        <article class="card" id="ej-17">
+            <div class="card-header">
+                <div class="card-title-group">
+                    <span class="num-badge">17</span>
+                    <h2>Ejercicio 17</h2>
+                </div>
+                <span class="tag-pill">match / case &bull; Validado</span>
+            </div>
+            <div class="enunciado-box">
+                <span class="enunciado-label">Enunciado</span>
+                Realiza un programa que pida por teclado el resultado (dato entero) obtenido al lanzar un dado de seis caras y muestre por pantalla el número en letras (dato cadena) de la cara opuesta al resultado obtenido. Nota 1: En las caras opuestas de un dado de seis caras están los números: 1-6, 2-5 y 3-4. Nota 2: Si el número del dado introducido es menor que 1 o mayor que 6, se mostrará el mensaje: "ERROR: número incorrecto.".
+            </div>
+            <p class="explicacion-box"><strong>Explicación:</strong> Se protege la conversión a entero con <code>try / except ValueError</code> y se resuelve el rango 1..6 y el error de rango con <code>match / case</code>.</p>
+            <div class="code-window">
+                <div class="code-topbar">
+                    <div class="window-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="file-label">ejercicio17.py</span></div>
+                    <button class="copy-btn" type="button">Copiar código</button>
+                </div>
+                <pre><code># Alumno: Pablo Tíscar Navarrete
+# Ejercicio 17: Cara opuesta de un dado de seis caras en letras.
+
+try:
+    dado = int(input("Introduzca número del dado: "))
+
+    match dado:
+        case 1:
+            print('En la cara opuesta está el "seis".')
+        case 2:
+            print('En la cara opuesta está el "cinco".')
+        case 3:
+            print('En la cara opuesta está el "cuatro".')
+        case 4:
+            print('En la cara opuesta está el "tres".')
+        case 5:
+            print('En la cara opuesta está el "dos".')
+        case 6:
+            print('En la cara opuesta está el "uno".')
+        case _:
+            print("ERROR: número incorrecto.")
+except ValueError:
+    print("ERROR: debes introducir un número entero.")</code></pre>
+            </div>
+        </article>
+
+        <article class="card" id="ej-18">
+            <div class="card-header">
+                <div class="card-title-group">
+                    <span class="num-badge">18</span>
+                    <h2>Ejercicio 18</h2>
+                </div>
+                <span class="tag-pill">match / case &bull; Validado</span>
+            </div>
+            <div class="enunciado-box">
+                <span class="enunciado-label">Enunciado</span>
+                Realiza un programa que pida el día de la semana (del 1 al 7) y escriba el día correspondiente. Si introducimos otro número nos da un error.
+            </div>
+            <p class="explicacion-box"><strong>Explicación:</strong> Se valida con <code>try / except ValueError</code> que sea un entero y se usa <code>match / case</code> para asociar los valores del 1 al 7 y capturar cualquier otro número en <code>case _:</code>.</p>
+            <div class="code-window">
+                <div class="code-topbar">
+                    <div class="window-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="file-label">ejercicio18.py</span></div>
+                    <button class="copy-btn" type="button">Copiar código</button>
+                </div>
+                <pre><code># Alumno: Pablo Tíscar Navarrete
+# Ejercicio 18: Día de la semana correspondiente a un número del 1 al 7.
+
+try:
+    dia = int(input("Introduce un día de la semana (1-7): "))
+
+    match dia:
+        case 1:
+            print("Lunes")
+        case 2:
+            print("Martes")
+        case 3:
+            print("Miércoles")
+        case 4:
+            print("Jueves")
+        case 5:
+            print("Viernes")
+        case 6:
+            print("Sábado")
+        case 7:
+            print("Domingo")
+        case _:
+            print("Error: número incorrecto. Debe estar entre 1 y 7.")
+except ValueError:
+    print("Error: debes introducir un número entero.")</code></pre>
+            </div>
+        </article>
+
+        <article class="card" id="ej-19">
+            <div class="card-header">
+                <div class="card-title-group">
+                    <span class="num-badge">19</span>
+                    <h2>Ejercicio 19</h2>
+                </div>
+                <span class="tag-pill">Operador in &bull; Validado</span>
+            </div>
+            <div class="enunciado-box">
+                <span class="enunciado-label">Enunciado</span>
+                Escribe un programa que pida un número entero entre uno y doce e imprima el número de días que tiene el mes correspondiente.
+            </div>
+            <p class="explicacion-box"><strong>Explicación:</strong> Se valida la conversión con <code>try / except ValueError</code> y se comprueba el rango fuera de 1..12 antes de evaluar los días del mes.</p>
+            <div class="code-window">
+                <div class="code-topbar">
+                    <div class="window-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="file-label">ejercicio19.py</span></div>
+                    <button class="copy-btn" type="button">Copiar código</button>
+                </div>
+                <pre><code># Alumno: Pablo Tíscar Navarrete
+# Ejercicio 19: Número de días que tiene un mes (del 1 al 12).
+
+try:
+    mes = int(input("Introduce un número de mes (1-12): "))
+
+    if mes < 1 or mes > 12:
+        print("Error: el número de mes debe estar entre 1 y 12.")
+    elif mes in (4, 6, 9, 11):
+        print("El mes tiene 30 días.")
+    elif mes == 2:
+        print("El mes tiene 28 días (o 29 si es año bisiesto).")
+    else:
+        print("El mes tiene 31 días.")
+except ValueError:
+    print("Error: debes introducir un número entero.")</code></pre>
+            </div>
+        </article>
+
+        <article class="card" id="ej-20">
+            <div class="card-header">
+                <div class="card-title-group">
+                    <span class="num-badge">20</span>
+                    <h2>Ejercicio 20</h2>
+                </div>
+                <span class="tag-pill">Logística &bull; Validado</span>
+            </div>
+            <div class="enunciado-box">
+                <span class="enunciado-label">Enunciado</span>
+                Una compañía de transporte internacional tiene servicio en algunos países de América del Norte, América Central, América del Sur, Europa y Asia. El costo por el servicio de transporte se basa en el peso del paquete y la zona a la que va dirigido (Zona 1: 24.00 €/g, Zona 2: 20.00 €/g, Zona 3: 21.00 €/g, Zona 4: 10.00 €/g, Zona 5: 18.00 €/g). Parte de su política implica que los paquetes con un peso superior a 5 kg no son transportados, esto por cuestiones de logística y de seguridad. Realice un algoritmo para determinar el cobro por la entrega de un paquete o, en su caso, el rechazo de la entrega.
+            </div>
+            <p class="explicacion-box"><strong>Explicación:</strong> Se envuelve la entrada en <code>try / except ValueError</code>, se validan primero los errores y el rechazo por superar los 5 kg (<code>peso_kg &gt; 5</code>) y después se aplica la tarifa de zona con <code>match / case</code>.</p>
+            <div class="code-window">
+                <div class="code-topbar">
+                    <div class="window-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="file-label">ejercicio20.py</span></div>
+                    <button class="copy-btn" type="button">Copiar código</button>
+                </div>
+                <pre><code># Alumno: Pablo Tíscar Navarrete
+# Ejercicio 20: Cobro o rechazo de envío internacional según peso y zona.
+
+try:
+    peso_kg = float(input("Introduce el peso del paquete en kg: "))
+
+    if peso_kg <= 0:
+        print("Error: el peso debe ser mayor que 0.")
+    elif peso_kg > 5:
+        print("Entrega rechazada: el paquete supera el peso máximo permitido de 5 kg.")
+    else:
+        print("Zonas: 1-América del Norte, 2-América Central, 3-América del Sur, 4-Europa, 5-Asia")
+        zona = int(input("Introduce el número de zona (1-5): "))
+        peso_gramos = peso_kg * 1000
+
+        match zona:
+            case 1:
+                print("Costo del envío:", round(peso_gramos * 24.00, 2), "€")
+            case 2:
+                print("Costo del envío:", round(peso_gramos * 20.00, 2), "€")
+            case 3:
+                print("Costo del envío:", round(peso_gramos * 21.00, 2), "€")
+            case 4:
+                print("Costo del envío:", round(peso_gramos * 10.00, 2), "€")
+            case 5:
+                print("Costo del envío:", round(peso_gramos * 18.00, 2), "€")
+            case _:
+                print("Error: zona no válida.")
+except ValueError:
+    print("Error: el peso y la zona deben ser valores numéricos.")</code></pre>
+            </div>
+        </article>
+
+    </section>
+</main>
+
+<footer>
+    Ejercicios de Estructura Alternativa &bull; Pablo Tíscar Navarrete &bull; Programación - 2º BACH
+</footer>
+
+<script>
+    // Generar botones de navegación rápida
+    const navGrid = document.getElementById("navGrid");
+    for (let i = 1; i <= 20; i++) {
+        const a = document.createElement("a");
+        a.href = "#ej-" + i;
+        a.className = "nav-chip";
+        a.textContent = i < 10 ? "0" + i : i;
+        navGrid.appendChild(a);
+    }
+
+    // Cambio de tema Oscuro / Claro
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeText = document.getElementById("themeText");
+    themeToggle.addEventListener("click", () => {
+        const isLight = document.documentElement.getAttribute("data-theme") === "light";
+        if (isLight) {
+            document.documentElement.removeAttribute("data-theme");
+            themeIcon.textContent = "☀️";
+            themeText.textContent = "Modo Claro";
+        } else {
+            document.documentElement.setAttribute("data-theme", "light");
+            themeIcon.textContent = "🌙";
+            themeText.textContent = "Modo Oscuro";
+        }
+    });
+
+    // Filtro de búsqueda en tiempo real
+    const searchInput = document.getElementById("searchInput");
+    const cards = document.querySelectorAll(".card");
+    searchInput.addEventListener("input", () => {
+        const term = searchInput.value.toLowerCase().trim();
+        cards.forEach(card => {
+            const text = card.textContent.toLowerCase();
+            card.style.display = text.includes(term) ? "block" : "none";
+        });
+    });
+
+    // Botones de copiar código con feedback visual
+    document.querySelectorAll(".copy-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const code = btn.closest(".code-window").querySelector("code").innerText;
+            navigator.clipboard.writeText(code).then(() => {
+                const original = btn.textContent;
+                btn.textContent = "✓ Copiado";
+                btn.classList.add("copied");
+                setTimeout(() => {
+                    btn.textContent = original;
+                    btn.classList.remove("copied");
+                }, 1800);
+            });
+        });
+    });
+
+    // Resaltado de sintaxis Python autocontenido
+    function highlightPython(codeEl) {
+        let html = codeEl.textContent
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+
+        const tokens = [];
+        html = html.replace(/(#.*$|"(?:\.|[^"\])*"|'(?:\.|[^'\])*')/gm, match => {
+            const id = "___TOK" + tokens.length + "___";
+            const cls = match.startsWith("#") ? "cm" : "st";
+            tokens.push(`<span class="${cls}">${match}</span>`);
+            return id;
+        });
+
+        html = html.replace(/(try|except|if|elif|else|and|or|not|in|import|match|case)/g, '<span class="kw">$1</span>');
+        html = html.replace(/(print|input|float|int|len|abs|round|ValueError)/g, '<span class="fn">$1</span>');
+        html = html.replace(/(\d+(?:\.\d+)?)/g, '<span class="nb">$1</span>');
+
+        tokens.forEach((tok, idx) => {
+            html = html.replace("___TOK" + idx + "___", tok);
+        });
+
+        codeEl.innerHTML = html;
+    }
+
+    document.querySelectorAll("pre code").forEach(highlightPython);
+</script>
+
+</body>
+</html>
